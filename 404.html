@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <script>
+        // --- YOUR URL DATABASE ---
+        // Add your shortened links and their destinations here
+        const redirects = {
+            "portfolio": "https://your-actual-portfolio-website.com",
+            "twitter": "https://twitter.com/yourusername",
+            "youtube": "https://youtube.com/c/yourchannel",
+            "repo": "https://github.com/yourusername/some-repo"
+        };
+
+        // Get the last part of the URL (the short code)
+        const path = window.location.pathname.split('/').pop().toLowerCase();
+
+        // Check if the short code exists in our database
+        if (redirects[path]) {
+            // Instantly redirect without keeping the intermediate page in browser history
+            window.location.replace(redirects[path]);
+        } else {
+            // What happens if someone types a wrong link
+            document.write("<h1>404 - Link not found</h1><p>The shortened URL you entered does not exist.</p>");
+        }
+    </script>
+</head>
+<body>
+    <p>Redirecting...</p>
+</body>
+</html>
